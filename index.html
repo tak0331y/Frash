@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>フラッシュ暗算</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      text-align: center;
+      background: #fef6e4;
+      color: #001858;
+    }
+    h1 {
+      font-size: 2em;
+      margin-top: 1em;
+    }
+    #question {
+      font-size: 3em;
+      margin: 1em;
+      height: 2em;
+    }
+    #answerInput {
+      font-size: 1.5em;
+      padding: 0.5em;
+      width: 100px;
+    }
+    button {
+      font-size: 1em;
+      padding: 0.5em 1em;
+      margin: 1em;
+      background: #f582ae;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+    #result {
+      font-size: 1.2em;
+      margin-top: 1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>フラッシュ暗算</h1>
+  <div id="question">準備OK？</div>
+  <button onclick="startGame()">スタート</button><br>
+  <input type="number" id="answerInput" placeholder="答え" />
+  <button onclick="checkAnswer()">答える</button>
+  <div id="result"></div>
+
+  <script>
+    let numbers = [];
+    let currentIndex = 0;
+    let total = 0;
+
+    function startGame() {
+      numbers = [];
+      currentIndex = 0;
+      total = 0;
+      document.getElementById("result").textContent = "";
+      document.getElementById("answerInput").value = "";
+      generateNumbers();
+      showNextNumber();
+    }
+
+    function generateNumbers() {
+      for (let i = 0; i < 5; i++) {
+        const num = Math.floor(Math.random() * 90 + 10); // 10〜99の2桁
+        numbers.push(num);
+        total += num;
+      }
+    }
+
+    function showNextNumber() {
+      if (currentIndex < numbers.length) {
+        document.getElementById("question").textContent = numbers[currentIndex];
+        currentIndex++;
+        setTimeout(showNextNumber, 800); // 0.8秒ごとに表示
+      } else {
+        document.getElementById("question").textContent = "答えは？";
+      }
+    }
+
+    function checkAnswer() {
+      const userAnswer = parseInt(document.getElementById("answerInput").value);
+      if (userAnswer === total) {
+        document.getElementById("result").textContent = "正解！🎉";
+      } else {
+        document.getElementById("result").textContent = `不正解… 正しくは ${total} です`;
+      }
+    }
+  </script>
+</body>
+</html>
